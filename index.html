@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>大脑 · 正在连接</title>
+<style>
+html,body{height:100%;margin:0;background:#0f1115;color:#e8eaed;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{display:flex;align-items:center;justify-content:center;text-align:center}
+main{padding:24px}
+.dot{width:10px;height:10px;border-radius:50%;background:#6ea8fe;display:inline-block;margin-right:8px;animation:p 1s infinite alternate}
+@keyframes p{from{opacity:.2}to{opacity:1}}
+a{color:#8ab4f8}
+</style>
+</head>
+<body>
+<main>
+<p><span class="dot"></span>正在连接大脑…</p>
+<p id="fallback" hidden>连接地址读取失败，请<a id="manual" href="#">点这里重试</a>。</p>
+</main>
+<script>
+(async function () {
+  var target = "https://myers-knives-concept-better.trycloudflare.com";
+  try {
+    var r = await fetch("current.txt?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) {
+      var u = (await r.text()).trim();
+      if (/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(u)) target = u;
+    }
+  } catch (e) {}
+  var go = function () { location.replace(target + "/" + location.hash); };
+  document.getElementById("manual").href = target + "/";
+  document.getElementById("fallback").hidden = false;
+  go();
+})();
+</script>
+</body>
+</html>
